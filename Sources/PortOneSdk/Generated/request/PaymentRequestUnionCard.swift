@@ -59,6 +59,13 @@ public struct PaymentRequestUnionCard: Codable {
   public let installment: Installment?
   /// **카드 포인트 사용 설정**
   public let useCardPoint: Bool?
+  /// **카드 포인트 전용 결제창 호출 여부**
+  ///
+  /// `true`로 설정하면 카드 포인트 전용 결제창을 바로 호출합니다.
+  /// 카드 결제 중에 포인트를 함께 사용하도록 하는 `useCardPoint`와는 다른 옵션입니다.
+  ///
+  /// 현재 KG이니시스만 지원하며, KG이니시스의 카드통합포인트 결제창을 바로 호출합니다.
+  public let useCardPointOnly: Bool?
   /// **앱 카드만 허용할지 여부**
   public let useAppCardOnly: Bool?
   /// 할부 사용 가능 여부
@@ -73,14 +80,15 @@ public struct PaymentRequestUnionCard: Codable {
   public init(
     cardCompany: CardCompany? = nil, availableCards: [CardCompany]? = nil,
     useFreeInterestFromMall: Bool? = nil, installment: Installment? = nil,
-    useCardPoint: Bool? = nil, useAppCardOnly: Bool? = nil, useInstallment: Bool? = nil,
-    cardPromotion: CardPromotion? = nil
+    useCardPoint: Bool? = nil, useCardPointOnly: Bool? = nil, useAppCardOnly: Bool? = nil,
+    useInstallment: Bool? = nil, cardPromotion: CardPromotion? = nil
   ) {
     self.cardCompany = cardCompany
     self.availableCards = availableCards
     self.useFreeInterestFromMall = useFreeInterestFromMall
     self.installment = installment
     self.useCardPoint = useCardPoint
+    self.useCardPointOnly = useCardPointOnly
     self.useAppCardOnly = useAppCardOnly
     self.useInstallment = useInstallment
     self.cardPromotion = cardPromotion
