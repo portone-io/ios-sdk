@@ -44,13 +44,8 @@ public enum SubscriptionRegistrationBypass: Codable {
       let stringValue: String
       let intValue: Int? = nil
 
-      init(stringValue: String) {
-        self.stringValue = stringValue
-      }
-
-      init?(intValue _: Int) {
-        return nil
-      }
+      init(stringValue: String) { self.stringValue = stringValue }
+      init?(intValue _: Int) { return nil }
     }
 
     init(from decoder: Decoder) throws {
