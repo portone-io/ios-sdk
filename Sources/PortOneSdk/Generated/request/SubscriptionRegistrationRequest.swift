@@ -31,12 +31,14 @@ public struct SubscriptionRegistrationRequest: Codable {
   public let registrationSecret: String
   /// 구독 등록 시 빌링키 발급 수단
   public let billingKeyMethod: SubscriptionBillingKeyMethod?
+  public let easyPay: IssueBillingKeyRequestUnionEasyPay?
   /// 빌링키 발급 주문 명
   public let issueName: String?
   /// **빌링 등록 주문 번호**
   ///
   /// 빌링키만 발급하는 경로에서 PG사에 주문 번호로 전달됩니다.
   /// 스마트로 V2, 나이스페이먼츠 V2, 웰컴페이먼츠는 필수입니다.
+  /// 간편결제는 네이버페이, KG이니시스 V2, KICC V2도 필수입니다.
   public let issueId: String?
   /// **환경 별 제공되는 결제/본인인증 창 유형**
   ///
@@ -114,7 +116,8 @@ public struct SubscriptionRegistrationRequest: Codable {
 
   public init(
     storeId: String, channelKey: String, subscriptionId: String, registrationSecret: String,
-    billingKeyMethod: SubscriptionBillingKeyMethod? = nil, issueName: String? = nil,
+    billingKeyMethod: SubscriptionBillingKeyMethod? = nil,
+    easyPay: IssueBillingKeyRequestUnionEasyPay? = nil, issueName: String? = nil,
     issueId: String? = nil, windowType: WindowTypes? = nil, forceRedirect: Bool? = nil,
     appScheme: String? = nil, locale: PortOneLocale? = nil, offerPeriod: OfferPeriod? = nil,
     productType: ProductType? = nil, bypass: SubscriptionRegistrationBypass? = nil,
@@ -125,6 +128,7 @@ public struct SubscriptionRegistrationRequest: Codable {
     self.subscriptionId = subscriptionId
     self.registrationSecret = registrationSecret
     self.billingKeyMethod = billingKeyMethod
+    self.easyPay = easyPay
     self.issueName = issueName
     self.issueId = issueId
     self.windowType = windowType

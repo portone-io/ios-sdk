@@ -9,4 +9,6 @@ public enum SubscriptionBillingKeyMethod: String, Codable {
   case CARD
   /// 페이팔(RT)
   case PAYPAL
+  /// 간편결제
+  case EASY_PAY
 }
