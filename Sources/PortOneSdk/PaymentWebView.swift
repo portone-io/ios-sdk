@@ -47,28 +47,7 @@ public struct PaymentWebView: UIViewRepresentable {
       }
     #endif
 
-    let html = """
-      <!doctype html>
-      <html>
-      <head>
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      </head>
-      <body>
-      <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
-      <script>
-      document.addEventListener('DOMContentLoaded', () => {
-        const request = \(json);
-        PortOne.requestPayment({
-          ...request,
-          redirectUrl: "https://ios-sdk.portone.io/done",
-        }).catch((e) => {
-          window.webkit.messageHandlers.errorHandler.postMessage(e.message);
-        });
-      });
-      </script>
-      </body>
-      </html>
-      """
+    let html = BrowserSdkMethod.requestPayment.html(requestJSON: json)
     logger.debug("Loading initial HTML")
     webView.loadHTMLString(html, baseURL: URL(string: "https://ios-sdk.portone.io/ready"))
 
@@ -99,7 +78,9 @@ public struct PaymentWebView: UIViewRepresentable {
     public func userContentController(
       _ userContentController: WKUserContentController, didReceive message: WKScriptMessage
     ) {
-      if message.name == "errorHandler", let errorMessage = message.body as? String {
+      if message.name == "errorHandler", let error = message.body as? [String: String],
+        let errorMessage = error["message"]
+      {
         logger.error("Error from webView: \(errorMessage)")
 
         os_unfair_lock_lock(&lock)
@@ -110,7 +91,15 @@ public struct PaymentWebView: UIViewRepresentable {
         isCompleted = true
         os_unfair_lock_unlock(&lock)
 
-        onCompletion(.failure(.invalidArgument(message: errorMessage)))
+        if let code = error["code"], code == BrowserSdkMethod.loadFailureCode {
+          onCompletion(
+            .failure(
+              .failed(
+                txId: "", paymentId: error["paymentId"] ?? "", code: code, message: errorMessage,
+                pgCode: nil, pgMessage: nil)))
+        } else {
+          onCompletion(.failure(.invalidArgument(message: errorMessage)))
+        }
       }
     }
 

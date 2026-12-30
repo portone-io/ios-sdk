@@ -12,6 +12,13 @@ iOS 환경에서 포트원 V2 결제 시스템에 연동하기 위한 SDK입니�
 - Swift 6.0 이상
 - Xcode 16.0 이상
 
+## 브라우저 SDK 로드 실패 처리
+
+결제·빌링키 발급·본인인증 WebView에서 브라우저 SDK를 불러오지 못하면
+`onCompletion`에 `.failure(.failed(...))`를 전달합니다. 이때 `code`는 `BrowserSdkLoadFailed`입니다.
+거래가 시작되기 전이므로 `txId` 또는 `identityVerificationTxId`는 빈 문자열이며,
+요청의 `paymentId` 또는 `identityVerificationId`는 유지됩니다.
+
 ## 기술 지원
 
 - tech.support@portone.io
