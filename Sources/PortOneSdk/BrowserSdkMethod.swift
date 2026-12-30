@@ -3,7 +3,7 @@ enum BrowserSdkMethod: String {
   case requestIssueBillingKey
   case requestIdentityVerification
 
-  static let loadFailureCode = "BrowserSdkLoadFailed"
+  static let loadFailureCode = "SdkLoadFailed"
 
   func html(requestJSON: String) -> String {
     """
